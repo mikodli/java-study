@@ -22,7 +22,6 @@ class Test7 {
             }*/
         	
         	if(reservationSet.add(id)) {
-        		reservationSet.add(id);
         		reservationIds.add(id);
         	}
         	
@@ -61,12 +60,14 @@ class Test7 {
 	- 외부에서는 목록을 수정할 수 없어야 한다.
 	두개가 만족하지 못하기때문
 	내부 원본 내용이 변경되면 내용이 변경되기 때문
+	* 
 	
 	5. 원본이 나중에 변경되어도 영향을 받지 않는 수정 불가 목록을 생성하도록 수정해라. 이번 문제의 요소는 String이야.
 	
 	
 	6. Collections.unmodifiableList()와 Collections.synchronizedList()는 각각 무엇을 보장하는가?
-	모름
+	* unmodifiableList() 해당 뷰를 통한 변경을 차단 , 개별 메서드 동기화를 보장하지 않음 
+	* synchronizedList() 여러 스레드의 접근 조정 , 개별 메서드 동기화 래퍼를 통한 호출에 제공
 	
 	7. 다음 요구사항에 가장 적합한 자료구조를 각각 선택하고 이유를 설명해라.
 	
@@ -74,16 +75,16 @@ class Test7 {
 	요구사항	선택할 자료구조
 	
 	
-	예약 접수 순서대로 처리(FIFO)	ArrayList 순차적인 추가/삭제가 빠르고 인덱스로 인한 요소 접근이 빠르기 때문
+	예약 접수 순서대로 처리(FIFO)	Queue + ARrayDeque offer() , poll()로 효윺적인 FIFO처리
 	
 	
-	고객 ID 존재 여부 빠른 검사	? HashMap 
+	고객 ID 존재 여부 빠른 검사	? HashSet<> 평균 O(1)의 존재 여부 검사
 	
 	
-	예약 ID → 예약 객체 조회	? HashMap
+	예약 ID → 예약 객체 조회	? HashMap<String, Reservation> Key 기반 평균 O(1)조회
 	
 	
-	예약 날짜순 정렬 및 날짜 범위 조회	? TreeMap 
+	예약 날짜순 정렬 및 날짜 범위 조회	? TreeMap Key 정렬 유지 및 범위 조회 
     
      */
     

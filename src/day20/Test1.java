@@ -60,7 +60,8 @@ class Test1 {
 		
 		5. Properties는 내부적으로 Hashtable<Object, Object>를 상속받는데, 왜 설정 관리에서는 setProperty()와 getProperty()를 사용하는가?
 		setProperty()와 getProperty() 는 단순히 Hashtable의 put,get 메서드를 호출 함
-		
+		* Properties는 Hashtable 을 상속하지만 환경설정은 문자열 기반으로 관리하는 것이 일반적이므로 setProperty와 getProperty를 사용합니다.
+		* 이를 통해 문자열 설정값을 일관되게 저장하고 조회할 수 있으며, getProperty는 기본값 지정도 지원합니다. 
 		
 		6. load()와 store()의 역할을 각각 설명해라.
 		load()는 지정된 객체로 부터 목록을 읽어서 저장함.
@@ -68,7 +69,7 @@ class Test1 {
 		
 		7. 데이터베이스 비밀번호 같은 민감한 설정값을 다룰 때 소스 코드에 직접 작성하는 방식은 왜 피해야 하는가?
 		우회 접근으로 소스 코드에 접근을 할 수 있는 위험이 있기 때문.
-		 
+		*  Git 저장소 배포 산출물, 로그 및 코드 공유 과정에서 비밀정보가 노출 될 수 있기 때문 
      
      */
 }

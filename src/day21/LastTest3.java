@@ -50,7 +50,7 @@ class LastTest3 {
 
 			// bookings에는 day1, day2, day3가
 			// 모두 Key로 저장되어 있다고 가정
-			System.out.println(bookings.subMap(day1, true , day3, true).keySet());
+			System.out.println(bookings.subMap(day1, true , day2, true).keySet());
 			/*
 			4. subMap()을 이용해 day1부터 day2까지 양쪽 날짜를 포함하는 Key 목록만 출력하는 코드를 작성해라.
 			

@@ -52,7 +52,7 @@ class LastTest2 {
         // 2차: 예약 ID 오름차순
         Comparator<Reservation> comparator = Comparator.comparingInt(Reservation::getPeople)
         		.thenComparing(Reservation::getId);
-        
+        result.sort(comparator);
 
         // TODO 4:
         // List<Reservation> readOnly 생성
